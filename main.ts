@@ -55,6 +55,13 @@ function problemsWith(name: string): string[] {
   if (!LETTERS_AND_SPACES.test(name)) {
     found.push("name must be letters and spaces only");
   }
+  // Boss names are titles: every word opens with a capital letter.
+  for (const word of words) {
+    if (word[0] !== word[0].toUpperCase()) {
+      found.push(`word "${word}" must start with a capital letter`);
+      break;
+    }
+  }
   return found;
 }
 
@@ -96,7 +103,9 @@ function main(): void {
   }
 
   const chars = [...BOSS_NAME].length;
-  console.log(`entry: ${BOSS_NAME} — ${chars} characters, ${BOSS_WORDS.length} words — written to ${target}`);
+  console.log(
+    `entry: ${BOSS_NAME} — ${chars} characters, ${BOSS_WORDS.length} words (${BOSS_WORDS.join(" / ")}) — written to ${target}`,
+  );
 }
 
 main();
